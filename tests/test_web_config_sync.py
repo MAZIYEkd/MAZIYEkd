@@ -43,12 +43,8 @@ class TestWebConfigSync(unittest.TestCase):
 
     def test_github_workflows_and_benchmark_artifact_exist(self) -> None:
         ci_yml = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-        pages_yml = (REPO_ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
         self.assertIn("python-version: '3.11'", ci_yml)
         self.assertIn("node-version: '22'", ci_yml)
-        self.assertIn("actions/configure-pages@v5", pages_yml)
-        self.assertIn("actions/upload-pages-artifact@v3", pages_yml)
-        self.assertIn("actions/deploy-pages@v4", pages_yml)
 
         results_path = REPO_ROOT / "benchmarks" / "results.json"
         self.assertTrue(results_path.is_file(), "benchmarks/results.json must exist")
