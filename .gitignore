@@ -1,0 +1,28 @@
+# Node & Frontend build artifacts
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+
+# Python caches & virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# Environment secrets
+.env
+.env.*
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+
+# Explicitly keep lockfiles and measured benchmark artifacts tracked
+!package-lock.json
+!benchmarks/results.json

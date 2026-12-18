@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maziyekd-profile-engine"
+version = "1.0.0"
+description = "SVG XML AST validator, README contract auditor, and Enterprise AI SLA simulator for MAZIYEkd GitHub Profile."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"

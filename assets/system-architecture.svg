@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Enterprise AI Agent Infrastructure Stack — Aegis-Flow, Prism-RAG &amp; Sentinel-Eval Blueprint</title>
+  <desc id="arch-desc">Technical architecture blueprint showing how Sentinel-Eval, Aegis-Flow, and Prism-RAG integrate into a zero-trust, SLA-governed enterprise AI runtime with sub-380ms P95 TTFT and 99.95% availability.</desc>
+
+  <defs>
+    <linearGradient id="bp-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060A12" />
+      <stop offset="50%" stop-color="#0A1120" />
+      <stop offset="100%" stop-color="#0D1628" />
+    </linearGradient>
+
+    <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.5" />
+    </pattern>
+
+    <pattern id="bp-grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#334155" stroke-width="0.85" stroke-opacity="0.45" />
+    </pattern>
+
+    <marker id="bp-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38BDF8" />
+    </marker>
+
+    <marker id="bp-arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#A78BFA" />
+    </marker>
+
+    <marker id="bp-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34D399" />
+    </marker>
+  </defs>
+
+  <!-- Blueprint Canvas -->
+  <rect x="1" y="1" width="1198" height="378" rx="16" fill="url(#bp-bg)" stroke="#1E293B" stroke-width="2" />
+  <rect x="2" y="2" width="1196" height="376" rx="15" fill="url(#bp-grid)" />
+  <rect x="2" y="2" width="1196" height="376" rx="15" fill="url(#bp-grid-major)" />
+
+  <!-- Blueprint Header Bar -->
+  <g transform="translate(28, 18)">
+    <rect x="0" y="0" width="1144" height="42" rx="10" fill="#0B1324" stroke="#1E293B" stroke-width="1.2" />
+    <circle cx="20" cy="21" r="4.5" fill="#38BDF8" />
+    <text x="34" y="25" fill="#F1F5F9" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="0.8">SYSTEM ARCHITECTURE BLUEPRINT // ENTERPRISE AI AGENT INFRASTRUCTURE STACK</text>
+
+    <!-- SLA Badges Right -->
+    <g transform="translate(696, 8)">
+      <rect x="0" y="0" width="142" height="26" rx="6" fill="#081C18" stroke="#10B981" stroke-width="1" />
+      <text x="71" y="17" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">SLA 99.95% Uptime</text>
+    </g>
+    <g transform="translate(848, 8)">
+      <rect x="0" y="0" width="140" height="26" rx="6" fill="#0B192C" stroke="#0EA5E9" stroke-width="1" />
+      <text x="70" y="17" text-anchor="middle" fill="#7DD3FC" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">P95 TTFT &lt; 380ms</text>
+    </g>
+    <g transform="translate(998, 8)">
+      <rect x="0" y="0" width="136" height="26" rx="6" fill="#15112B" stroke="#8B5CF6" stroke-width="1" />
+      <text x="68" y="17" text-anchor="middle" fill="#C4B5FD" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">NDCG@10 &gt;= 0.91</text>
+    </g>
+  </g>
+
+  <!-- Column 0: Client & API Ingress Rail (x=28, w=134) -->
+  <g transform="translate(28, 76)">
+    <rect x="0" y="0" width="134" height="226" rx="12" fill="#0B1323" stroke="#334155" stroke-width="1.3" />
+    <rect x="0" y="0" width="134" height="30" rx="12" fill="#131F36" />
+    <text x="67" y="20" text-anchor="middle" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">CLIENT INGRESS</text>
+
+    <rect x="12" y="42" width="110" height="44" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1" />
+    <text x="67" y="61" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">REST / WebSocket</text>
+    <text x="67" y="77" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5">Typed JSON Schema</text>
+
+    <rect x="12" y="96" width="110" height="44" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1" />
+    <text x="67" y="115" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Locale Router</text>
+    <text x="67" y="131" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5">EN · 中文 · 日本語</text>
+
+    <rect x="12" y="150" width="110" height="40" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1" />
+    <text x="67" y="168" text-anchor="middle" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">Rate &amp; Auth Gate</text>
+    <text x="67" y="182" text-anchor="middle" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5">P99 &lt; 4.0ms</text>
+
+    <text x="67" y="212" text-anchor="middle" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5">TLS 1.3 · Zero-Trust</text>
+  </g>
+
+  <!-- Arrow Ingress -> Sentinel-Eval -->
+  <line x1="164" y1="188" x2="192" y2="188" stroke="#34D399" stroke-width="1.8" marker-end="url(#bp-arrow-emerald)" />
+
+  <!-- Column 1: SENTINEL-EVAL (x=196, w=268) -->
+  <g transform="translate(196, 76)">
+    <rect x="0" y="0" width="268" height="226" rx="12" fill="#071715" stroke="#10B981" stroke-width="1.6" />
+    <rect x="1" y="1" width="266" height="34" rx="11" fill="#0A2721" />
+    <circle cx="18" cy="18" r="4.5" fill="#10B981" />
+    <text x="30" y="22" fill="#ECFDF5" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="13" font-weight="800">Sentinel-Eval</text>
+    <text x="254" y="22" text-anchor="end" fill="#6EE7B7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="600">GUARDRAIL PLANE</text>
+
+    <!-- Sub-module 1 -->
+    <rect x="14" y="46" width="240" height="44" rx="8" fill="#0B221D" stroke="#059669" stroke-opacity="0.6" stroke-width="1" />
+    <text x="24" y="64" fill="#D1FAE5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Pre-Flight Injection &amp; PII Firewall</text>
+    <text x="24" y="80" fill="#6EE7B7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">OWASP LLM01/06 · P95 &lt; 12ms</text>
+
+    <!-- Sub-module 2 -->
+    <rect x="14" y="98" width="240" height="44" rx="8" fill="#0B221D" stroke="#059669" stroke-opacity="0.6" stroke-width="1" />
+    <text x="24" y="116" fill="#D1FAE5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Adversarial Red-Team Harness</text>
+    <text x="24" y="132" fill="#6EE7B7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Jailbreak Probes · Policy AST Rules</text>
+
+    <!-- Sub-module 3 -->
+    <rect x="14" y="150" width="240" height="44" rx="8" fill="#0B221D" stroke="#059669" stroke-opacity="0.6" stroke-width="1" />
+    <text x="24" y="168" fill="#D1FAE5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Faithfulness &amp; Grounding Judge</text>
+    <text x="24" y="184" fill="#6EE7B7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Hallucination Audit · 99.4% Recall</text>
+
+    <!-- SLA Footer -->
+    <text x="134" y="213" text-anchor="middle" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">SLA: 0 Critical Leaks · 99.94% Precision</text>
+  </g>
+
+  <!-- Dual Arrows Sentinel-Eval <-> Aegis-Flow -->
+  <line x1="466" y1="170" x2="494" y2="170" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#bp-arrow-cyan)" />
+  <line x1="494" y1="202" x2="466" y2="202" stroke="#34D399" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#bp-arrow-emerald)" />
+
+  <!-- Column 2: AEGIS-FLOW (x=498, w=276) -->
+  <g transform="translate(498, 76)">
+    <rect x="0" y="0" width="276" height="226" rx="12" fill="#071526" stroke="#06B6D4" stroke-width="1.6" />
+    <rect x="1" y="1" width="274" height="34" rx="11" fill="#0B253C" />
+    <circle cx="18" cy="18" r="4.5" fill="#38BDF8" />
+    <text x="30" y="22" fill="#F0F9FF" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="13" font-weight="800">Aegis-Flow</text>
+    <text x="262" y="22" text-anchor="end" fill="#7DD3FC" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="600">AGENT DAG RUNTIME</text>
+
+    <!-- Sub-module 1 -->
+    <rect x="14" y="46" width="248" height="44" rx="8" fill="#0C2136" stroke="#0284C7" stroke-opacity="0.65" stroke-width="1" />
+    <text x="24" y="64" fill="#E0F2FE" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Topological Multi-Agent Scheduler</text>
+    <text x="24" y="80" fill="#7DD3FC" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Parallel Fan-Out/In · Dispatch &lt; 8ms</text>
+
+    <!-- Sub-module 2 -->
+    <rect x="14" y="98" width="248" height="44" rx="8" fill="#0C2136" stroke="#0284C7" stroke-opacity="0.65" stroke-width="1" />
+    <text x="24" y="116" fill="#E0F2FE" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Circuit Breaker &amp; Fallback Mesh</text>
+    <text x="24" y="132" fill="#7DD3FC" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Deterministic Retry · Token Budget Cap</text>
+
+    <!-- Sub-module 3 -->
+    <rect x="14" y="150" width="248" height="44" rx="8" fill="#0C2136" stroke="#0284C7" stroke-opacity="0.65" stroke-width="1" />
+    <text x="24" y="168" fill="#E0F2FE" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">State Checkpointing &amp; Time-Travel</text>
+    <text x="24" y="184" fill="#7DD3FC" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Immutable DAG Trace · Replayable Runs</text>
+
+    <!-- SLA Footer -->
+    <text x="138" y="213" text-anchor="middle" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">SLA: 99.95% DAG Completion · &lt;8ms Overhead</text>
+  </g>
+
+  <!-- Dual Context Bus Aegis-Flow <-> Prism-RAG -->
+  <line x1="776" y1="170" x2="804" y2="170" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#bp-arrow-violet)" />
+  <line x1="804" y1="202" x2="776" y2="202" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#bp-arrow-cyan)" />
+
+  <!-- Column 3: PRISM-RAG (x=808, w=232) -->
+  <g transform="translate(808, 76)">
+    <rect x="0" y="0" width="232" height="226" rx="12" fill="#120E24" stroke="#8B5CF6" stroke-width="1.6" />
+    <rect x="1" y="1" width="230" height="34" rx="11" fill="#1D163B" />
+    <circle cx="18" cy="18" r="4.5" fill="#A78BFA" />
+    <text x="30" y="22" fill="#F5F3FF" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="13" font-weight="800">Prism-RAG</text>
+    <text x="218" y="22" text-anchor="end" fill="#C4B5FD" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="600">KNOWLEDGE PLANE</text>
+
+    <!-- Sub-module 1 -->
+    <rect x="12" y="46" width="208" height="44" rx="8" fill="#191333" stroke="#7C3AED" stroke-opacity="0.65" stroke-width="1" />
+    <text x="22" y="64" fill="#EDE9FE" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Sparse BM25 + Dense Vector</text>
+    <text x="22" y="80" fill="#C4B5FD" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Reciprocal Rank Fusion (RRF)</text>
+
+    <!-- Sub-module 2 -->
+    <rect x="12" y="98" width="208" height="44" rx="8" fill="#191333" stroke="#7C3AED" stroke-opacity="0.65" stroke-width="1" />
+    <text x="22" y="116" fill="#EDE9FE" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Cross-Encoder Reranker</text>
+    <text x="22" y="132" fill="#C4B5FD" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">NDCG@10 0.91 · Noise Pruning</text>
+
+    <!-- Sub-module 3 -->
+    <rect x="12" y="150" width="208" height="44" rx="8" fill="#191333" stroke="#7C3AED" stroke-opacity="0.65" stroke-width="1" />
+    <text x="22" y="168" fill="#EDE9FE" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Span-Level Provenance</text>
+    <text x="22" y="184" fill="#C4B5FD" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Inline Citations · Doc ACLs</text>
+
+    <!-- SLA Footer -->
+    <text x="116" y="213" text-anchor="middle" fill="#A78BFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">SLA: P95 &lt; 42ms · 98.2% Attribution</text>
+  </g>
+
+  <!-- Arrow Knowledge/DAG -> Verified Egress -->
+  <line x1="1042" y1="188" x2="1066" y2="188" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#bp-arrow-cyan)" />
+
+  <!-- Column 4: Verified Stream Egress (x=1070, w=102) -->
+  <g transform="translate(1070, 76)">
+    <rect x="0" y="0" width="102" height="226" rx="12" fill="#091917" stroke="#34D399" stroke-width="1.4" />
+    <rect x="1" y="1" width="100" height="30" rx="11" fill="#0D2922" />
+    <text x="51" y="20" text-anchor="middle" fill="#A7F3D0" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">EGRESS STREAM</text>
+
+    <rect x="10" y="42" width="82" height="44" rx="7" fill="#0C211C" stroke="#10B981" stroke-opacity="0.5" stroke-width="1" />
+    <text x="51" y="61" text-anchor="middle" fill="#ECFDF5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Cited SSE</text>
+    <text x="51" y="76" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9">Token Stream</text>
+
+    <rect x="10" y="96" width="82" height="44" rx="7" fill="#0C211C" stroke="#10B981" stroke-opacity="0.5" stroke-width="1" />
+    <text x="51" y="115" text-anchor="middle" fill="#ECFDF5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">OTel Spans</text>
+    <text x="51" y="130" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9">Trace Export</text>
+
+    <rect x="10" y="150" width="82" height="40" rx="7" fill="#0C211C" stroke="#10B981" stroke-opacity="0.5" stroke-width="1" />
+    <text x="51" y="168" text-anchor="middle" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">Audit Hash</text>
+    <text x="51" y="181" text-anchor="middle" fill="#A7F3D0" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="8.5">SHA-256 Log</text>
+
+    <text x="51" y="212" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5">Verified OK</text>
+  </g>
+
+  <!-- Bottom Unified Observability & Latency Budget Bar -->
+  <g transform="translate(28, 316)">
+    <rect x="0" y="0" width="1144" height="46" rx="10" fill="#080F1E" stroke="#1E293B" stroke-width="1.2" />
+    <text x="18" y="19" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">CRITICAL PATH LATENCY BUDGET (P95):</text>
+    <text x="272" y="19" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="600">Ingress 4ms + Sentinel Pre-Gate 12ms + Prism Hybrid RRF 42ms + Aegis DAG Plan 8ms + Model First-Token 290ms = 356ms (&lt; 380ms SLA)</text>
+    <text x="18" y="36" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">LIVE INTERACTIVE STUDIOS: maziyekd.github.io  |  /aegis-flow  |  /prism-rag  |  /sentinel-eval  ·  CI/CD VERIFIED ON GITHUB ACTIONS</text>
+  </g>
+</svg>

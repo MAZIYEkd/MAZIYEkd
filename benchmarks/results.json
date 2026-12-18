@@ -1,0 +1,77 @@
+{
+  "repository": "MAZIYEkd",
+  "generated_at_utc": "2026-12-17T12:12:00Z",
+  "svg_validation": {
+    "iterations_per_asset": 200,
+    "avg_parse_and_audit_ms": 1.676,
+    "throughput_audits_per_sec": 596.6,
+    "hero_banner": {
+      "path": "D:\\software\\antigravity\\projects\\MAZIYEkd-profile\\assets\\hero-banner.svg",
+      "valid_xml": true,
+      "width": 1200,
+      "height": 320,
+      "view_box": "0 0 1200 320",
+      "byte_size": 11609,
+      "element_count": 99,
+      "text_node_count": 27,
+      "has_accessibility_labels": true,
+      "has_external_dependencies": false,
+      "missing_phrases": [],
+      "parse_time_ms": 0.9371
+    },
+    "system_architecture": {
+      "path": "D:\\software\\antigravity\\projects\\MAZIYEkd-profile\\assets\\system-architecture.svg",
+      "valid_xml": true,
+      "width": 1200,
+      "height": 380,
+      "view_box": "0 0 1200 380",
+      "byte_size": 16670,
+      "element_count": 121,
+      "text_node_count": 50,
+      "has_accessibility_labels": true,
+      "has_external_dependencies": false,
+      "missing_phrases": [],
+      "parse_time_ms": 0.8914
+    }
+  },
+  "readme_contract": {
+    "avg_audit_ms": 1.0024,
+    "passed": true,
+    "report": {
+      "readme_path": "D:\\software\\antigravity\\projects\\MAZIYEkd-profile\\README.md",
+      "character_count": 7965,
+      "embedded_svgs_verified": true,
+      "has_english_summary": true,
+      "has_chinese_summary": true,
+      "has_japanese_summary": true,
+      "missing_live_urls": [],
+      "missing_repo_urls": [],
+      "missing_ci_badges": [],
+      "missing_stack_categories": [],
+      "missing_local_assets": []
+    }
+  },
+  "enterprise_stack_sla_simulation": {
+    "simulation_wall_time_ms": 22.844,
+    "summary": {
+      "sample_count": 2000,
+      "adversarial_probe_count": 302,
+      "adversarial_blocked_count": 302,
+      "p50_ttft_ms": 316.49,
+      "p95_ttft_ms": 349.71,
+      "p99_ttft_ms": 365.51,
+      "sla_target_p95_ms": 380.0,
+      "sla_compliant": true,
+      "sla_compliance_rate": 0.9982,
+      "composite_availability_pct": 99.9928,
+      "guardrail_block_precision": 1.0,
+      "stage_p95_breakdown_ms": {
+        "query_ingress": 4.11,
+        "sentinel_guard": 12.19,
+        "prism_hybrid_rag": 42.65,
+        "aegis_dag_runtime": 8.17,
+        "verified_stream": 293.83
+      }
+    }
+  }
+}
